@@ -1,0 +1,56 @@
+{
+  "name": "deel-task",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "sequelize": "^6.23.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.24.2"
+  },
+  "scripts": {
+    "start": "nodemon ./src/server.js",
+    "seed": "node ./src/database/seeds/seedDb.js",
+    "test": "NODE_ENV=test jest --runInBand",
+    "test:unit": "NODE_ENV=test jest tests/unit --runInBand",
+    "test:integration": "NODE_ENV=test jest tests/integration --runInBand",
+    "test:coverage": "NODE_ENV=test jest --coverage --runInBand",
+    "test:all": "NODE_ENV=test jest --runInBand",
+    "test:unit:all": "NODE_ENV=test jest --runInBand tests/unit",
+    "test:integration:all": "NODE_ENV=test jest --runInBand tests/integration",
+    "debug": "DEBUG=app:* nodemon --inspect ./src/server.js",
+    "debug:test": "DEBUG=app:* NODE_ENV=test node --inspect node_modules/.bin/jest --runInBand",
+    "debug:test:unit": "DEBUG=app:* NODE_ENV=test node --inspect node_modules/.bin/jest --runInBand tests/unit",
+    "debug:test:integration": "DEBUG=app:* NODE_ENV=test node --inspect node_modules/.bin/jest --runInBand tests/integration"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.1",
+    "debug": "^4.4.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "rosie": "^2.1.1",
+    "sqlite3": "^5.1.7",
+    "supertest": "^7.1.0"
+  },
+  "engines": {
+    "node": ">=10.16.3"
+  },
+  "engineStrict": true,
+  "jest": {
+    "testEnvironment": "node",
+    "coveragePathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "setupFilesAfterEnv": [
+      "./tests/setup.js"
+    ]
+  }
+}
